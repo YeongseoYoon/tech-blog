@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "slug": "pure-ui-agentic-era",
+  "status": "ready-for-publication",
+  "source": {
+    "url": "https://mattrothenberg.com/notes/pure-ui-agentic-era/",
+    "title": "Pure UI in the Agentic Era",
+    "author": "Matt Rothenberg",
+    "publishedAt": "2026-10-05",
+    "description": "Why explicit UI state matters more when agents write the code."
+  },
+  "sourceCheckedAt": "2026-11-21",
+  "permission": {
+    "confirmed": true,
+    "evidenceUrl": "https://github.com/Korean-FE-Article/korean-fe-article/issues/1233",
+    "note": "Author permission verified previously. Credit and original link required; private permission correspondence is not included."
+  },
+  "koreanFeArticle": {
+    "duplicateCheckedAt": "2026-11-19",
+    "status": "registered",
+    "assignee": "YeongseoYoon",
+    "issueUrl": "https://github.com/Korean-FE-Article/korean-fe-article/issues/1233",
+    "prUrl": "https://github.com/Korean-FE-Article/korean-fe-article/pull/1255",
+    "commit": "5e2e4189faa0473e2da07ecb7c466d485c976628"
+  },
+  "contentLinks": [
+    "https://rauchg.com/2015/pure-ui"
+  ],
+  "publicationLinks": [
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/",
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#the-state-is-scattered",
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#looks-good-on-my-machine",
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#tests-only-cover-chosen-states",
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#pick-a-state-any-state",
+    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#make-the-relevant-state-explicit",
+    "https://mattrothenberg.com/"
+  ],
+  "structure": {
+    "images": 0,
+    "codeBlocks": 1,
+    "inlineCodeSpans": 34,
+    "emphasisSpans": 0,
+    "asides": 0,
+    "headings": 7,
+    "unorderedListItems": 0,
+    "orderedListItems": 0
+  },
+  "sourceStructure": {
+    "articleHeadings": 6,
+    "codeBlocks": 1,
+    "images": 0,
+    "contentLinks": 1
+  },
+  "presentationAdjustments": [
+    {
+      "reason": "Republish the existing KFA translation in the personal blog format.",
+      "change": "Preserved translated body verbatim; moved title to frontmatter and added translated source description, permission credit, and author bio."
+    },
+    {
+      "reason": "Interactive React demos cannot be embedded as Markdown.",
+      "change": "Preserved the KFA translation tables and text with links to each original interactive demo. These demo links and author bio link are publicationLinks. Expected structure counts describe this documented adaptation, not the original interactive DOM."
+    }
+  ],
+  "images": [],
+  "validation": {
+    "date": "2026-11-21",
+    "translatedBodyUnchanged": true,
+    "sourceUrlsPreserved": true,
+    "humanizeKorean": "Existing PR translation had completed humanize-korean and source alignment review; this publication preserves that body."
+  },
+  "publication": {
+    "postPath": "posts/pure-ui-agentic-era.md",
+    "url": "https://www.yeongseo-blog.site/blog/pure-ui-agentic-era",
+    "authorizedAt": "2026-11-21",
+    "note": "User explicitly requested personal blog publication. KFA and Substack publication status are separate."
+  }
+}
