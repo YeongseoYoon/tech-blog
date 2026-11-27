@@ -9,7 +9,7 @@
     "publishedAt": "2026-10-05",
     "description": "Why explicit UI state matters more when agents write the code."
   },
-  "sourceCheckedAt": "2026-11-21",
+  "sourceCheckedAt": "2026-11-27",
   "permission": {
     "confirmed": true,
     "evidenceUrl": "https://github.com/Korean-FE-Article/korean-fe-article/issues/1233",
@@ -28,22 +28,18 @@
   ],
   "publicationLinks": [
     "https://mattrothenberg.com/notes/pure-ui-agentic-era/",
-    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#the-state-is-scattered",
-    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#looks-good-on-my-machine",
-    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#tests-only-cover-chosen-states",
-    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#pick-a-state-any-state",
-    "https://mattrothenberg.com/notes/pure-ui-agentic-era/#make-the-relevant-state-explicit",
     "https://mattrothenberg.com/"
   ],
   "structure": {
     "images": 0,
-    "codeBlocks": 1,
-    "inlineCodeSpans": 34,
+    "codeBlocks": 0,
+    "inlineCodeSpans": 2,
     "emphasisSpans": 0,
     "asides": 0,
     "headings": 7,
     "unorderedListItems": 0,
-    "orderedListItems": 0
+    "orderedListItems": 0,
+    "interactiveFigures": 7
   },
   "sourceStructure": {
     "articleHeadings": 6,
@@ -57,16 +53,28 @@
       "change": "Preserved translated body verbatim; moved title to frontmatter and added translated source description, permission credit, and author bio."
     },
     {
-      "reason": "Interactive React demos cannot be embedded as Markdown.",
-      "change": "Preserved the KFA translation tables and text with links to each original interactive demo. These demo links and author bio link are publicationLinks. Expected structure counts describe this documented adaptation, not the original interactive DOM."
+      "reason": "Restore the original article’s interactive figures inside the Korean translation.",
+      "change": "Replaced adaptation tables and outbound demo links with seven self-hosted original React/Astro figures. Preserved original UI labels and behavior. Korean captions remain in the article; the changing tree caption is translated inside its figure. The test code now lives in the original StatefulTest figure rather than a duplicate Markdown code block. Source scripts/styles and hashes are recorded in public/demos/pure-ui/source.json. Site navigation, analytics, challenge scripts and branding fonts are excluded."
     }
   ],
   "images": [],
   "validation": {
-    "date": "2026-11-21",
-    "translatedBodyUnchanged": true,
+    "date": "2026-11-27",
+    "translatedBodyUnchanged": false,
     "sourceUrlsPreserved": true,
-    "humanizeKorean": "Existing PR translation had completed humanize-korean and source alignment review; this publication preserves that body."
+    "note": "Seven original interactive figures restored; prose references updated to inline demos. Original test code is preserved inside StatefulTest.",
+    "translationCheck": "passed",
+    "productionBuild": "passed",
+    "localProductionHttp": 200,
+    "interactiveFigures": 7,
+    "browserChecks": [
+      "Desktop state inputs, source highlighting, test assertions and rendered screens",
+      "16-state lightbox, next screen, Escape close",
+      "Component tree mode and Korean caption switching",
+      "390x844 mobile lightbox, next/close, scroll restoration; no horizontal overflow"
+    ],
+    "review": "interactive-review.md",
+    "deployment": "not pushed; awaiting publication approval"
   },
   "publication": {
     "postPath": "posts/pure-ui-agentic-era.md",

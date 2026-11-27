@@ -2,6 +2,8 @@
 
 검토일: 2026-11-21 (Asia/Seoul)
 
+이 문서는 최초 게시본(표·텍스트 변환)의 검토 기록입니다. 2026-11-27 인터랙티브 복원본의 최신 검토는 [interactive-review.md](./interactive-review.md)를 참고하세요.
+
 대상: `posts/pure-ui-agentic-era.md`
 
 원문: https://mattrothenberg.com/notes/pure-ui-agentic-era/

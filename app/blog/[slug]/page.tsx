@@ -9,6 +9,7 @@ import Giscus from '@/components/Giscus';
 import CodeCopyHandler from '@/components/CodeCopyHandler';
 import SvgInteractiveHandler from '@/components/SvgInteractiveHandler';
 import SvgPlaygroundHandler from '@/components/SvgPlaygroundHandler';
+import PureUiDemoHandler from '@/components/PureUiDemoHandler';
 import ReadingProgress from '@/components/ReadingProgress';
 import PostNavigation from '@/components/PostNavigation';
 
@@ -105,6 +106,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
       <CodeCopyHandler />
       <SvgInteractiveHandler />
       <SvgPlaygroundHandler />
+      {slug === 'pure-ui-agentic-era' && <PureUiDemoHandler />}
       <ReadingProgress />
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* 뒤로 가기 버튼 */}

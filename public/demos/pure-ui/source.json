@@ -1,0 +1,134 @@
+{
+  "source": "https://mattrothenberg.com/notes/pure-ui-agentic-era/",
+  "author": "Matt Rothenberg",
+  "retrievedAt": "2026-11-27T10:14:34.451Z",
+  "note": "Original interactive figures for the authorized Korean translation. Captions are translated in the surrounding article. Site navigation, telemetry and fonts are excluded.",
+  "figures": [
+    {
+      "id": "inputs",
+      "component": "FnHero"
+    },
+    {
+      "id": "sources",
+      "component": "Xray"
+    },
+    {
+      "id": "agent",
+      "component": "AgentReport"
+    },
+    {
+      "id": "roles",
+      "component": "RoleCompare"
+    },
+    {
+      "id": "tests",
+      "component": "StatefulTest"
+    },
+    {
+      "id": "states",
+      "component": "StateWall"
+    },
+    {
+      "id": "tree",
+      "component": "HiddenInputs"
+    }
+  ],
+  "assets": [
+    {
+      "url": "https://mattrothenberg.com/_astro/FnHero.D8xyp1X0.js",
+      "sha256": "cacc548cb371082fe8cc6aacc5abae451ea599940520364b2cd5b362174eb475"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/rolldown-runtime.CNC7AqOf.js",
+      "sha256": "d4a36920c7bab6ec97d0bdc5d1233622f28fe010198ca32bcdd80c8cb6b64aae"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/react.C2pkT0md.js",
+      "sha256": "c2d1c4a75ec65687772c1af33c25306f19657f17dcb93633e1c412935f5496ed"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/jsx-runtime.zpEpnqWL.js",
+      "sha256": "6a6e3816782b6480e0cc82d0c0f2950424ace8b50e13cf0b1207dd4d50fa0bac"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/use-reduced-motion.BUSJE7dH.js",
+      "sha256": "277ea27a850ae0e0306a4716af45763902c375824854eaa3980e7b8ae8d5a7fc"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/reduced-motion.9cbmD0Xv.js",
+      "sha256": "5b36264eef51249be20cadad977389b25befe0e899b1e846e45dfd791b78343d"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/Dashboard.CiMYi_tC.js",
+      "sha256": "3ded4567f2245108cb18ec89d29caad3c6d12b57cdf0065305d68e14823d15e4"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/client.cGw-QIzK.js",
+      "sha256": "ec1e8133c04420b81524632180d261098d92cdf3408d695861b796c94d190b61"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/react-dom.vo8cjNpl.js",
+      "sha256": "693198f31a2aab8f26165b20f527350931d8e32e3d549a4678610b12876445d3"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/scheduler.CjpfNc28.js",
+      "sha256": "51da3bb86d97c20c1d31b6d9adbfdd4bcfa4630b32f11d4f400a11a080dc9deb"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/Xray.C3b2Fd7J.js",
+      "sha256": "2093b83c721ccaa1382d57d2d132e2614aef0450931fce3c4ed4679c3eb57729"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/AgentReport._EyQQvS0.js",
+      "sha256": "f447bc9e8eb230059911f123c9cf53cbc8d21bad484ff3f88208e0c58e22b66d"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/RoleCompare.BLs-gSE9.js",
+      "sha256": "aa5bd9515c710d7f029db9d282b9af5b2fd87e06c7c1ab498b54a5d8e7271d57"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/StatefulTest.DP4TRzw1.js",
+      "sha256": "23a0068a65b113c8265f7e8b3b68af3b824ba41b0aba699f4a05fb4ddd4c3a74"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/StateWall.DB9TipQ1.js",
+      "sha256": "b1d356317107c4b88e3ee5dfc0c0f1211fa884e9869fd8b1a995b372779f5736"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/use-in-view.BRipRwb4.js",
+      "sha256": "80f280b0051cd37404025e3baab7e382bf5c73ac8ce1cb1deb04dc9b01063c4f"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/resolve-elements.B77bWpQo.js",
+      "sha256": "575ef223ff63cd85aa966af2af040a1d9f12b4ee3fd050d094090745567d9d17"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/HiddenInputs.nTsxIhmm.js",
+      "sha256": "855518d1332c1180efb5db51a8e151f435c0a13405919adb20afe85d10194fee"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/proxy.CZE11Fnf.js",
+      "sha256": "a8dde2111c57b2f4c23a7ce0cd1e0c1e02ce4cf4c2b8717ce4aafdad37216f1b"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/single-value.DTVxPewA.js",
+      "sha256": "1d0aa8fe48acef29fbd341f045aaabae92a52521e059bcbe3fc6349e4d681993"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/interpolate.DH0Txaqs.js",
+      "sha256": "015188eda5b8803c86253374c4dd2357b3801e34cda25d6276bcb56882d4ae20"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/AnimatePresence.Lou7uSSM.js",
+      "sha256": "cc15df61a6752416e640f024a1bdc6adc8767940d97e66a649b46465722ceee2"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/style.BV81UBqH.css",
+      "sha256": "52ddb3785705d2d8fc7e60de231b4958bcd81addc0f7771093f5cd067478e8ca"
+    },
+    {
+      "url": "https://mattrothenberg.com/_astro/notes.TQZ0J_hs.css",
+      "sha256": "be0309897ae6f300c2f8b51ad0a9f7a0418721e8b495067242af6129d82e34fa"
+    }
+  ]
+}

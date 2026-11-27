@@ -6,23 +6,12 @@ tags: ['React', 'AI', 'translate']
 ---
 
 > 이 글은 원저자 Matt Rothenberg의 [Pure UI in the Agentic Era](https://mattrothenberg.com/notes/pure-ui-agentic-era/)를 허락을 받아 번역한 글입니다.
->
-> 옮긴이 안내: 원문의 조작형 예제는 표와 텍스트로 옮겼습니다. 각 예제에 연결한 원문 링크에서 화면을 직접 조작할 수 있습니다.
 
 기예르모 라우치(Guillermo Rauch)의 [Pure UI](https://rauchg.com/2015/pure-ui)는 프런트엔드 개발자인 제게 유용한 원칙을 알려 줬습니다. 가능하면 UI는 “애플리케이션 상태의 순수 함수”여야 한다는 것입니다.
 
 저는 UI를 DOM을 바꾸는 이벤트 핸들러의 집합으로 보던 시각에서 벗어나, 특정 시점의 데이터를 담은 스냅샷으로 보기 시작했습니다.
 
-`ui = fn(state)`
-
-| 입력 | 선택할 수 있는 값 |
-| --- | --- |
-| 역할 | 소유자(Owner), 조회자(Viewer) |
-| 요금제 | Pro, Free |
-| 결제 상태 | 납부 완료(Paid), 연체(Past due) |
-| 실시간 로그 베타 | 켜짐(On), 꺼짐(Off) |
-
-[원문에서 입력에 따라 달라지는 화면 보기](https://mattrothenberg.com/notes/pure-ui-agentic-era/)
+<iframe data-pure-ui-demo="inputs" src="/demos/pure-ui/inputs.html" title="입력에 따라 달라지는 화면: 역할, 요금제, 결제 상태, 실시간 로그 베타" width="100%" height="430" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
 설명을 위해 만든 이 예제에서는 계정마다 조금씩 다른 화면이 보입니다. 사람이든 에이전트든 이 화면을 수정하려면 어떤 상태에 영향을 주는지 알아야 합니다.
 
@@ -38,47 +27,21 @@ tags: ['React', 'AI', 'translate']
 
 기능을 만들 때 저는 먼저 그 화면이 어떤 상태를 가질 수 있는지 알고 싶습니다. 규모가 큰 리액트 앱에서는 컴포넌트만 봐서는 알기 어렵습니다. 훅, 프로바이더, 상위 레이아웃을 살펴보고 그 내용을 머릿속에 담아 두어야 합니다.
 
-`<FunctionsPage functions={functions} />`
+<iframe data-pure-ui-demo="sources" src="/demos/pure-ui/sources.html" title="화면 상태의 출처: 역할, 요금제, 결제, 기능 플래그" width="100%" height="350" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
-| 상태 | 읽는 곳 | 실제 출처 |
-| --- | --- | --- |
-| 역할 | `useSession()` | 다섯 단계 위의 `AccountProvider` |
-| 요금제 | `usePlan()` | 앱 루트에서 설정한 컨텍스트 |
-| 결제 상태 | `<BillingGate>` | 네 단계 위의 레이아웃 래퍼 |
-| 실시간 로그 베타 | `isOn("live_logs")` | 전역 플래그 클라이언트 |
-
-[원문에서 상태의 출처 확인하기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#the-state-is-scattered)
-
-원문에서 강조된 값들은 각각 이 컴포넌트보다 위에 있는 트리의 서로 다른 곳에서 옵니다.
+강조된 값들은 각각 이 컴포넌트보다 위에 있는 트리의 서로 다른 곳에서 옵니다.
 
 ## 제 컴퓨터에서는 잘 보이는데요
 
 에이전트에게 함수 목록의 각 행에 삭제 기능을 추가해 달라고 요청합니다. 조회자 역할인 사람에게는 이 기능이 보이면 안 된다는 말을 깜빡합니다. 몇 분 뒤 에이전트가 보고합니다.
 
-> 함수 목록의 각 행에 삭제 기능을 추가해 주세요.
-
-| 작업 | 결과 |
-| --- | --- |
-| `FunctionsTable.tsx` 수정 | +41 |
-| `api/functions.ts` 수정 | +12 |
-| `npm run typecheck` 실행 | 통과 |
-| `localhost:5173/functions` 열기 | 화면 확인 |
-
-> 완료했습니다. 이제 함수 목록의 각 행에 삭제 기능이 있습니다. 함수를 삭제하면 목록을 새로 불러옵니다. 브라우저에서 확인했으며 화면도 올바르게 표시됩니다.
-
-`functions.png`
-
-[원문에서 에이전트의 보고와 스크린샷 보기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#looks-good-on-my-machine)
+<iframe data-pure-ui-demo="agent" src="/demos/pure-ui/agent.html" title="에이전트의 작업 보고와 functions.png 화면" width="100%" height="600" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
 네 단계 모두 성공했습니다. 스크린샷은 한 장입니다. 개발 서버에 이미 로그인되어 있던 계정으로 찍은 화면이죠.
 
 어쨌든 에이전트가 테스트한 계정에서는 기능이 완성됐습니다. 제 로컬 개발 서버에서는 소유자 역할로 프로덕션 환경에 로그인한 상태였습니다. 같은 페이지를 조회자 역할로 보면 이렇습니다.
 
-| 에이전트가 본 화면 · 소유자 | 같은 페이지를 조회자로 본 화면 |
-| --- | --- |
-| 각 행에 `Delete` 버튼이 보입니다. | 헤더에는 `View only`가 표시되는데, 각 행에는 여전히 `Delete` 버튼이 보입니다. |
-
-[원문에서 두 화면 비교하기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#looks-good-on-my-machine)
+<iframe data-pure-ui-demo="roles" src="/demos/pure-ui/roles.html" title="소유자와 조회자 화면 비교" width="100%" height="320" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
 페이지도 데이터도 같고 역할만 다릅니다. 헤더에는 ‘조회 전용(View only)’이라고 표시되지만, 표에는 여전히 ‘삭제(Delete)’ 버튼이 있습니다.
 
@@ -92,47 +55,7 @@ tags: ['React', 'AI', 'translate']
 
 테스트는 도움이 됩니다. 하지만 누군가 작성해 둔 경우만 확인합니다. 컴포넌트가 훅으로 상태를 읽는다면, 각 테스트에서 렌더링하기 전에 해당 훅을 모킹해야 할 수도 있습니다. 화면 표시에 필요한 상태를 명시적인 입력으로 받으면, 테스트에서 원하는 조합을 곧바로 렌더링할 수 있습니다.
 
-`Dashboard.test.tsx` · Vitest Browser
-
-```tsx
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { Dashboard, type DashState } from "./Dashboard";
-
-test("renders a Free viewer", async () => {
-  const state: DashState = {
-    role: "Viewer",
-    plan: "Free",
-    billing: "Paid",
-    beta: "Off",
-  };
-
-  const { getByText } = await render(
-    <Dashboard s={state} uid="viewer-free" />,
-  );
-
-  await expect.element(getByText("View only")).toBeInTheDocument();
-  await expect.element(getByText("Pro only")).toBeInTheDocument();
-});
-```
-
-통과 — DOM 검증 2개. 조회자 · Free · 납부 완료 · 베타 꺼짐.
-
-| 검증 | 결과 |
-| --- | --- |
-| `getByText("View only")` | 통과 · 요소를 찾았습니다. |
-| `getByText("Pro only")` | 통과 · 요소를 찾았습니다. |
-
-렌더링한 화면들
-
-| 화면 | 결제 상태 · 베타 |
-| --- | --- |
-| 조회자 · Free | 납부 완료 · 베타 꺼짐 |
-| 소유자 · Pro | 납부 완료 · 베타 켜짐 |
-| 조회자 · 연체 | 연체 · 베타 꺼짐 |
-| 조회자 · 베타 켜짐 | 납부 완료 · 베타 켜짐 |
-
-[원문에서 테스트 결과와 렌더링한 화면 보기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#tests-only-cover-chosen-states)
+<iframe data-pure-ui-demo="tests" src="/demos/pure-ui/tests.html" title="Dashboard.test.tsx 코드, 두 DOM 검증 결과와 네 가지 렌더링 화면" width="100%" height="1100" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
 ## 어떤 상태든 골라 보세요
 
@@ -142,11 +65,11 @@ test("renders a Free viewer", async () => {
 
 화면 출력이 `fn(state)`에 가까우면, 원하는 입력 조합을 골라 렌더링하고 머지 전에 변경의 영향을 확인할 수 있습니다.
 
-원문 맨 위의 대시보드는 역할, 요금제, 결제 상태, 실시간 로그 베타 플래그라는 네 가지 입력을 받습니다. 이 데모에서는 각 입력이 두 가지 값을 가지므로 화면은 열여섯 가지입니다. 원문의 격자는 에이전트가 만든 페이지로 그 화면을 모두 렌더링합니다. 앞서 에이전트가 확인한 것은 청록색 테두리가 있는 화면 하나뿐입니다.
+이 글 맨 위의 대시보드는 역할, 요금제, 결제 상태, 실시간 로그 베타 플래그라는 네 가지 입력을 받습니다. 이 데모에서는 각 입력이 두 가지 값을 가지므로 화면은 열여섯 가지입니다. 아래 격자는 에이전트가 만든 페이지로 그 화면을 모두 렌더링합니다. 앞서 에이전트가 확인한 것은 청록색 테두리가 있는 화면 하나뿐입니다.
 
-[원문에서 ‘에이전트가 확인한 화면(What the agent checked)’과 ‘모든 상태(Every state)’ 전환하기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#pick-a-state-any-state)
+<iframe data-pure-ui-demo="states" src="/demos/pure-ui/states.html" title="에이전트가 확인한 화면과 열여섯 가지 모든 상태 전환 및 확대" width="100%" height="650" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
-에이전트가 만든 페이지를 열여섯 번 호출한 결과입니다. 에이전트는 첫 번째 화면만 확인했습니다. 주황색 화면 여덟 개는 조회자 역할입니다. 헤더에는 조회 전용이라고 표시되지만, 모든 행에 삭제 버튼이 있습니다. 원문에서 화면을 클릭하면 원래 크기로 볼 수 있습니다.
+에이전트가 만든 페이지를 열여섯 번 호출한 결과입니다. 에이전트는 첫 번째 화면만 확인했습니다. 주황색 화면 여덟 개는 조회자 역할입니다. 헤더에는 조회 전용이라고 표시되지만, 모든 행에 삭제 버튼이 있습니다. 화면을 클릭하면 원래 크기로 볼 수 있습니다.
 
 격자를 보면 앞서 나온 버그가 드러납니다. 주황색 테두리가 있는 화면 여덟 개는 조회자 역할입니다. 헤더와 표를 비교해 보세요.
 
@@ -160,19 +83,7 @@ Pure UI도 그 결정을 대신해 주지는 않습니다. 다만 결정한 내�
 
 리팩터링할 때는 화면 표시에 필요한 상태를 페이지나 뷰의 명확한 경계로 모으고, 확인하려는 부분에 인자로 전달합니다. 페이지 전체로 보면 다음과 같은 모습입니다.
 
-[원문에서 ‘각 컴포넌트가 직접 읽기(Each component reaches out)’와 ‘페이지가 필요한 정보를 전달받기(The page is handed its world)’ 비교하기](https://mattrothenberg.com/notes/pure-ui-agentic-era/#make-the-relevant-state-explicit)
-
-| 컴포넌트 | 선언된 프롭 |
-| --- | --- |
-| `FunctionsPage` | `functions` |
-| `PageHeader` | `title` |
-| `UsageCard` | `usage` |
-| `FunctionsTable` | `functions` |
-| `BulkBar` | `selected` |
-| `FunctionRow` | `fn` |
-| `RowMenu` | `fn` |
-
-원문 트리에 선언된 프롭은 일곱 개입니다. 원문 그림의 점선은 프롭에 드러나지 않은 읽기 15회를 나타냅니다.
+<iframe data-pure-ui-demo="tree" src="/demos/pure-ui/tree.html" title="각 컴포넌트가 직접 읽는 구조와 페이지가 필요한 정보를 전달받는 구조 비교" width="100%" height="500" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;border:0;margin:2rem 0;"></iframe>
 
 ## 그 확신의 근거를 물어보세요
 
