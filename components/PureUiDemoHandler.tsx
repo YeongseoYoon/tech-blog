@@ -37,6 +37,15 @@ export default function PureUiDemoHandler() {
       }
       if (event.data?.type === 'pure-ui:height' && lightbox?.frame !== frame && Number.isFinite(event.data.height)) {
         frame.style.height = `${Math.min(4000, Math.max(100, event.data.height))}px`;
+        const top = Number.isFinite(event.data.overflowTop) ? Math.min(1000, Math.max(0, event.data.overflowTop)) : 0;
+        const bottom = Number.isFinite(event.data.overflowBottom) ? Math.min(1000, Math.max(0, event.data.overflowBottom)) : 0;
+        frame.style.marginTop = `calc(2rem - ${top}px)`;
+        frame.style.marginBottom = `calc(2rem - ${bottom}px)`;
+        const clipTop = Number.isFinite(event.data.clipTop) ? Math.min(top, Math.max(0, event.data.clipTop)) : top;
+        const clipBottom = Number.isFinite(event.data.clipBottom) ? Math.min(bottom, Math.max(0, event.data.clipBottom)) : bottom;
+        frame.style.clipPath = `inset(${clipTop}px 0 ${clipBottom}px 0)`;
+        frame.style.position = 'relative';
+        frame.style.zIndex = '1';
       }
     };
     window.addEventListener('message', receive);

@@ -1,8 +1,13 @@
 {
   "source": "https://mattrothenberg.com/notes/pure-ui-agentic-era/",
   "author": "Matt Rothenberg",
-  "retrievedAt": "2026-11-27T10:14:34.451Z",
-  "note": "Original interactive figures for the authorized Korean translation. Captions are translated in the surrounding article. Site navigation, telemetry and fonts are excluded.",
+  "retrievedAt": "2026-11-27T10:21:39.937Z",
+  "note": "Original interactive figures for the authorized Korean translation. Captions are translated in the surrounding article. Site navigation, telemetry and unrelated branding fonts are excluded; the original Inter demo font is self-hosted under its OFL license.",
+  "font": {
+    "url": "https://mattrothenberg.com/fonts/inter/InterVariable.woff2",
+    "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+    "license": "assets/Inter-LICENSE.txt"
+  },
   "figures": [
     {
       "id": "inputs",

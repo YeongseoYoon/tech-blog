@@ -54,7 +54,7 @@
     },
     {
       "reason": "Restore the original article’s interactive figures inside the Korean translation.",
-      "change": "Replaced adaptation tables and outbound demo links with seven self-hosted original React/Astro figures. Preserved original UI labels and behavior. Korean captions remain in the article; the changing tree caption is translated inside its figure. The test code now lives in the original StatefulTest figure rather than a duplicate Markdown code block. Source scripts/styles and hashes are recorded in public/demos/pure-ui/source.json. Site navigation, analytics, challenge scripts and branding fonts are excluded."
+      "change": "Replaced adaptation tables and outbound demo links with seven self-hosted original React/Astro figures. Preserved original UI labels and behavior. Korean captions remain in the article; the changing tree caption is translated inside its figure. The test code now lives in the original StatefulTest figure rather than a duplicate Markdown code block. Source scripts/styles and hashes are recorded in public/demos/pure-ui/source.json. Site navigation, analytics, challenge scripts and unrelated branding fonts are excluded. The original Inter demo font is self-hosted with its OFL license."
     }
   ],
   "images": [],
@@ -74,7 +74,22 @@
       "390x844 mobile lightbox, next/close, scroll restoration; no horizontal overflow"
     ],
     "review": "interactive-review.md",
-    "deployment": "not pushed; awaiting publication approval"
+    "deployment": "Initial restoration a6e9825 pushed to main and verified live on 2026-11-27. Mobile/hover refinements are recorded in mobile-hover-review.md.",
+    "mobileComparison": {
+      "widths": [
+        360,
+        390
+      ],
+      "stateCombinationsMatched": 16,
+      "heroRegionsMatched": 6,
+      "xraySourcesMatched": 4,
+      "gridModes": [
+        1,
+        16
+      ],
+      "font": "Original Inter variable font with OFL license",
+      "note": "Browser viewport checks, not physical mobile-device tests. Article text, translated captions and surrounding blog layout intentionally differ."
+    }
   },
   "publication": {
     "postPath": "posts/pure-ui-agentic-era.md",

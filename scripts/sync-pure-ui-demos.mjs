@@ -50,6 +50,13 @@ for (const { island } of selected) {
 }
 for (const url of styles) await collect(url);
 await fs.mkdir(path.join(output, 'assets'), { recursive: true });
+const fontUrl = `${origin}/fonts/inter/InterVariable.woff2`;
+const fontResponse = await fetch(fontUrl);
+if (!fontResponse.ok) throw new Error(`Font download failed: ${fontResponse.status}`);
+const font = Buffer.from(await fontResponse.arrayBuffer());
+await fs.writeFile(path.join(output, 'assets', 'InterVariable.woff2'), font);
+const fontLicense = await fetchText('https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt');
+await fs.writeFile(path.join(output, 'assets', 'Inter-LICENSE.txt'), fontLicense);
 for (const [url, text] of assets) {
   // Font files belong to the author's site branding, not these figures.
   let local = url.endsWith('.css') ? text.replace(/@font-face\s*\{[^}]*\}/g, '') : text;
@@ -71,7 +78,7 @@ for (const { id, title, island } of selected) {
   const document = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'">
 <title>${title} — Matt Rothenberg, Pure UI</title>
 ${styles.map(s => `<link rel="stylesheet" href="./assets/${path.basename(s)}">`).join('\n')}
 <link rel="stylesheet" href="./embed.css"></head><body data-demo="${id}">
@@ -82,7 +89,8 @@ ${bootstrap.map(s => `<script>${s}</script>`).join('\n')}
 }
 await fs.writeFile(path.join(output, 'source.json'), JSON.stringify({
   source: sourceUrl, author: 'Matt Rothenberg', retrievedAt: new Date().toISOString(),
-  note: 'Original interactive figures for the authorized Korean translation. Captions are translated in the surrounding article. Site navigation, telemetry and fonts are excluded.',
+  note: 'Original interactive figures for the authorized Korean translation. Captions are translated in the surrounding article. Site navigation, telemetry and unrelated branding fonts are excluded; the original Inter demo font is self-hosted under its OFL license.',
+  font: { url: fontUrl, sha256: createHash('sha256').update(font).digest('hex'), license: 'assets/Inter-LICENSE.txt' },
   figures: selected.map(({ id, name }) => ({ id, component: name })),
   assets: [...assets].map(([url, text]) => ({ url: origin + url, sha256: createHash('sha256').update(text).digest('hex') })),
 }, null, 2) + '\n');
