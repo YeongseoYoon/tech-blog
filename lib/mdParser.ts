@@ -31,6 +31,7 @@ function remarkPreserveMeta() {
 export interface PostMetadata {
   title: string;
   date: string;
+  description?: string;
   summary?: string;
   tags: string[];
   featured?: boolean;
@@ -113,15 +114,17 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     const html = await markdownToHtml(content);
     // 실제 HTML에서 생성된 ID를 추출하여 목차 생성
     const headings = await extractHeadingsFromHtml(html);
+    const description =
+      typeof data.summary === "string" && data.summary.trim()
+        ? data.summary
+        : undefined;
 
     return {
       slug,
       title: data.title || "",
       date: data.date || "",
-      summary:
-        typeof data.summary === "string" && data.summary.trim()
-          ? data.summary
-          : undefined,
+      description,
+      summary: data.showSummary === false ? undefined : description,
       tags: data.tags || [],
       featured: data.featured || false,
       content,

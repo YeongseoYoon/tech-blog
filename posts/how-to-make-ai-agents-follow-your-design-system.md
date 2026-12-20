@@ -2,6 +2,7 @@
 title: '[번역] AI 에이전트가 디자인 시스템을 따르게 하는 방법'
 date: '2026-12-15'
 summary: '린트 규칙과 엄격한 타입, 토큰 사용 검사, 모범 예제, 잘못된 코드를 빠르게 걸러 내는 반복 검증으로 AI 에이전트가 디자인 시스템을 따르게 하는 방법을 소개합니다.'
+showSummary: false
 tags: ['AI', 'TypeScript', 'Design System', 'translate']
 ---
 

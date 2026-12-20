@@ -46,7 +46,7 @@ export async function generateMetadata({
 
   return {
     title: post.title,
-    description: post.summary ?? null,
+    description: post.description ?? null,
     keywords: post.tags,
     authors: [{ name: siteConfig.author }],
     alternates: {
@@ -55,7 +55,7 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       title: post.title,
-      ...(post.summary ? { description: post.summary } : {}),
+      ...(post.description ? { description: post.description } : {}),
       url: postUrl,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
@@ -74,7 +74,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
       title: post.title,
-      ...(post.summary ? { description: post.summary } : {}),
+      ...(post.description ? { description: post.description } : {}),
       images: [ogImageUrl],
     },
   };
