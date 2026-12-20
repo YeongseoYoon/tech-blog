@@ -12,8 +12,6 @@ import SvgPlaygroundHandler from '@/components/SvgPlaygroundHandler';
 import PureUiDemoHandler from '@/components/PureUiDemoHandler';
 import ReadingProgress from '@/components/ReadingProgress';
 import PostNavigation from '@/components/PostNavigation';
-import styles from './builderArticle.module.css';
-import SectionLinks from './SectionLinks';
 
 interface BlogPageProps {
   params: Promise<{
@@ -102,7 +100,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
     month: 'long',
     day: 'numeric',
   });
-  const isBuilderArticle = slug === 'how-to-make-ai-agents-follow-your-design-system';
 
   return (
     <>
@@ -111,8 +108,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
       <SvgPlaygroundHandler />
       {slug === 'pure-ui-agentic-era' && <PureUiDemoHandler />}
       <ReadingProgress />
-      {isBuilderArticle && <SectionLinks />}
-      <div className={isBuilderArticle ? styles.article : 'max-w-6xl mx-auto px-4 py-12'}>
+      <div className="max-w-6xl mx-auto px-4 py-12">
         {/* 뒤로 가기 버튼 */}
       <Link
         href="/"
@@ -128,38 +124,24 @@ export default async function BlogPage({ params }: BlogPageProps) {
         {/* 메인 컨텐츠 */}
         <article className="lg:col-span-3">
           {/* 포스트 헤더 */}
-          {isBuilderArticle ? (
-            <header>
-              <h1>{post.title.replace(/^\[번역\] /, '')}</h1>
-              <div className={styles.byline}>
-                <span>AI Agents</span>
-                <a href={`https://www.builder.io/blog/${slug}`}>
-                  Alice Moore · Builder.io 원문 ↗
-                </a>
-                <time dateTime={post.date}>번역 · {formattedDate}</time>
-                <small>원문 기준 11분</small>
+          <header className="mb-8">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{post.title}</h1>
+            <div className="flex items-center justify-between mb-6">
+              <time className="text-gray-600 dark:text-gray-400">{formattedDate}</time>
+              <div className="flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    #{tag}
+                  </span>
+                ))}
               </div>
-            </header>
-          ) : (
-            <header className="mb-8">
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{post.title}</h1>
-              <div className="flex items-center justify-between mb-6">
-                <time className="text-gray-600 dark:text-gray-400">{formattedDate}</time>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              {post.summary && (
-                <p className="text-lg text-gray-700 dark:text-gray-300 italic">
-                  {post.summary}
-                </p>
-              )}
-            </header>
-          )}
+            </div>
+            {post.summary && (
+              <p className="text-lg text-gray-700 dark:text-gray-300 italic">
+                {post.summary}
+              </p>
+            )}
+          </header>
 
           {/* 모바일 목차 (플로팅 버튼) */}
           {post.headings.length > 0 && (

@@ -5,9 +5,9 @@ summary: '린트 규칙과 엄격한 타입, 토큰 사용 검사, 모범 예제
 tags: ['AI', 'TypeScript', 'Design System', 'translate']
 ---
 
-<figure><img src="/static/images/how-to-make-ai-agents-follow-your-design-system-01.webp" width="800" height="450" fetchpriority="high" alt="AI 에이전트가 디자인 시스템을 따르게 하는 방법" /></figure>
-
 > 이 글은 원저자 Alice Moore가 [Builder.io](https://www.builder.io/)에 기고한 [How to Make AI Agents Follow Your Design System](https://www.builder.io/blog/how-to-make-ai-agents-follow-your-design-system)을 Builder.io의 허락을 받아 비상업적 목적으로 번역한 글입니다.
+
+<figure><img src="/static/images/how-to-make-ai-agents-follow-your-design-system-01.webp" width="800" height="450" fetchpriority="high" alt="AI 에이전트가 디자인 시스템을 따르게 하는 방법" /></figure>
 
 얼마 전 제가 만든 앱에 알림 설정 패널을 추가하고 풀 리퀘스트(PR)를 열어 달라고 에이전트에게 부탁했습니다. 에이전트가 보내온 스크린샷은 딱 제가 기대한 모습이었습니다. 간격도 적당했고 레이블도 빠짐없었고 화면 너비에 따라 레이아웃이 바뀌는 지점도 정확했습니다. 그대로 승인할 뻔했습니다.
 
