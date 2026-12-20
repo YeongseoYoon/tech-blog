@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 interface GiscusProps {
   repo: string;
@@ -29,28 +29,6 @@ export default function Giscus({
   lang = "ko",
   loading = "lazy",
 }: GiscusProps) {
-  const [currentTheme, setCurrentTheme] = useState(theme);
-
-  useEffect(() => {
-    // 다크모드 감지
-    const updateTheme = () => {
-      const isDark = document.documentElement.classList.contains("dark");
-      setCurrentTheme(isDark ? "dark" : "light");
-    };
-
-    // 초기 테마 설정
-    updateTheme();
-
-    // 다크모드 변경 감지
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   useEffect(() => {
     // 환경 변수가 없으면 Giscus를 로드하지 않음
     if (!repo || !repoId || !categoryId) {
@@ -70,31 +48,37 @@ export default function Giscus({
     script.setAttribute("data-reactions-enabled", reactionsEnabled);
     script.setAttribute("data-emit-metadata", emitMetadata);
     script.setAttribute("data-input-position", inputPosition);
-    script.setAttribute("data-theme", currentTheme);
+    const currentTheme = () =>
+      document.documentElement.classList.contains("dark") ? "dark" : theme;
+    script.setAttribute("data-theme", currentTheme());
     script.setAttribute("data-lang", lang);
     script.setAttribute("data-loading", loading);
 
-    const giscusContainer = document.getElementById("giscus-container");
-    if (giscusContainer) {
-      giscusContainer.appendChild(script);
-    }
+    const container = document.getElementById("giscus-container");
+    if (!container) return;
+
+    // Change the active iframe in place to preserve a comment being edited.
+    const syncTheme = () => {
+      const nextTheme = currentTheme();
+      script.setAttribute("data-theme", nextTheme);
+      container.querySelector("iframe")?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: nextTheme } } },
+        "https://giscus.app",
+      );
+    };
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    container.addEventListener("load", syncTheme, true);
+    container.appendChild(script);
 
     return () => {
-      // cleanup
-      const container = document.getElementById("giscus-container");
-      if (container) {
-        const iframe = container.querySelector("iframe");
-        if (iframe) {
-          iframe.remove();
-        }
-        // 스크립트도 제거
-        const existingScript = container.querySelector(
-          'script[src="https://giscus.app/client.js"]'
-        );
-        if (existingScript) {
-          existingScript.remove();
-        }
-      }
+      observer.disconnect();
+      container.removeEventListener("load", syncTheme, true);
+      container.querySelector("iframe")?.remove();
+      script.remove();
     };
   }, [
     repo,
@@ -105,7 +89,7 @@ export default function Giscus({
     reactionsEnabled,
     emitMetadata,
     inputPosition,
-    currentTheme,
+    theme,
     lang,
     loading,
   ]);

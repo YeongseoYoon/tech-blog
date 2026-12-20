@@ -20,7 +20,7 @@ export default function SearchBar({ value, onChange, placeholder = '검색...' }
         value={value}
         onChange={handleChange}
         placeholder={placeholder}
-        className="w-full px-4 py-3 pl-11 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white text-gray-900 placeholder:text-gray-400 text-sm"
+        className="w-full px-4 py-3 pl-11 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:focus:border-transparent transition-all bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 text-sm"
       />
       <svg
         className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none"

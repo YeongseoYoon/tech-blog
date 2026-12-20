@@ -58,18 +58,18 @@ export default function PostList({
 
       {/* 포스트 목록 */}
       <div>
-        <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
-          <h2 className="text-xl font-semibold text-gray-900">
+        <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100 dark:border-gray-800">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             {selectedTags.length > 0 || searchQuery ? "검색 결과" : "최신 글"}
           </h2>
-          <span className="text-sm text-gray-500 font-medium">
+          <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
             {filteredPosts.length}개
           </span>
         </div>
 
         {filteredPosts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-gray-500">검색 결과가 없습니다.</p>
+            <p className="text-gray-500 dark:text-gray-400">검색 결과가 없습니다.</p>
           </div>
         ) : (
           <div className="space-y-6">
